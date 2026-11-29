@@ -30,7 +30,11 @@ local function badge(owner,text,result)
  b:SetVisibility(3) -- HitTestInvisible: never takes a click from the choice button
  -- Sit on the top edge of the visible plate image (normal_plate_NN), which is smaller
  -- than its canvas; fall back to the canvas top if the plate image is not found.
- local anchorX,anchorY,x,y=0.5,0,0,-2
+ -- The choices are laid out around the key wheel in the middle: the plate below it
+ -- (the fourth choice) gets its label on its bottom edge, away from the wheel.
+ local below=false
+ pcall(function()below=plate.Slot:GetPosition().Y>0 end)
+ local anchorX,anchorY,x,y=0.5,below and 1 or 0,0,below and 2 or -2
  local id=text:GetFName():ToString():match('(%d+)$')
  for i=0,plate:GetChildrenCount()-1 do
   local c=plate:GetChildAt(i)
@@ -38,7 +42,8 @@ local function badge(owner,text,result)
    local cs=c.Slot;local a=cs:GetAnchors();local al=cs:GetAlignment();local p=cs:GetPosition();local sz=cs:GetSize()
    if a.Minimum.X==a.Maximum.X and a.Minimum.Y==a.Maximum.Y then
     anchorX,anchorY=a.Minimum.X,a.Minimum.Y
-    x=p.X+(0.5-al.X)*sz.X;y=p.Y-al.Y*sz.Y+4
+    x=p.X+(0.5-al.X)*sz.X
+    y=below and p.Y+(1-al.Y)*sz.Y-4 or p.Y-al.Y*sz.Y+4
    end
    break
   end
@@ -46,7 +51,7 @@ local function badge(owner,text,result)
  local slot=plate:AddChildToCanvas(b)
  slot:SetAutoSize(true);slot:SetZOrder(100)
  local anchors=slot:GetAnchors();anchors.Minimum.X=anchorX;anchors.Maximum.X=anchorX;anchors.Minimum.Y=anchorY;anchors.Maximum.Y=anchorY
- local align=slot:GetAlignment();align.X=0.5;align.Y=1
+ local align=slot:GetAlignment();align.X=0.5;align.Y=below and 0 or 1
  local pos=slot:GetPosition();pos.X=x;pos.Y=y
  slot:SetAnchors(anchors);slot:SetAlignment(align);slot:SetPosition(pos)
  badges[#badges+1]=b

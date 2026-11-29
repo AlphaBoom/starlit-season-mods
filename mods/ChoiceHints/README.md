@@ -6,7 +6,8 @@ Windows Steam v1.61 only, loaded by UE4SS 3.0.1-1170. Off by default; turn it on
 ## Features
 
 - When the choices on screen lead to different evaluations, each choice gets a coloured label
-  (**PERFECT** / **GOOD** / **NORMAL** / **BAD**) on the top edge of its plate.
+  (**PERFECT** / **GOOD** / **NORMAL** / **BAD**) on the top edge of its plate. With four choices, the bottom
+  choice sits below the key wheel, so its label goes on the bottom edge instead.
 - The label is a separate widget on the choice plate; the choice text, its wrapping and the plate layout are not
   changed, so long choices do not overlap.
 - Labels follow the matching text, so they stay correct when the game shuffles the choice positions.

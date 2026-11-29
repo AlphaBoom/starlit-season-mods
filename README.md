@@ -32,11 +32,11 @@ game's SYSTEM menu offers saving. QUICK also appears on the title screen's LOAD 
 
 ![A AUTO ON in the guide bar](docs/images/auto-keyboard.jpg)
 
-**Choice result hints (off by default).** When the choices lead to different evaluations, a coloured label above
-each choice shows the evaluation it gives. The label is separate from the choice text, so the layout stays as it
-is, and it follows the right choice when the game shuffles their positions. Only evaluations the script makes
-certain are shown; unknown conditions, equal results or text that cannot be matched uniquely show nothing.
-Turn it on in the manager.
+**Choice result hints (off by default).** When the choices lead to different evaluations, a coloured label on each
+choice shows the evaluation it gives: above the plate, or below it for the bottom choice of four. The label is
+separate from the choice text, so the layout stays as it is, and it follows the right choice when the game shuffles
+their positions. Only evaluations the script makes certain are shown; unknown conditions, equal results or text that
+cannot be matched uniquely show nothing. Turn it on in the manager.
 
 ![Evaluation labels above the choices](docs/images/choice-hints.jpg)
 
